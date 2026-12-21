@@ -1,0 +1,5 @@
+main() {
+    let price = 120
+    let count = 8
+    if count >= 5 { price * count - 30 } else { price * count }
+}

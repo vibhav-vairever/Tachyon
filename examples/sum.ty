@@ -1,0 +1,6 @@
+// Self calls in tail position reuse their stack frame.
+sum(n, total) {
+    if n == 0 { total } else { sum(n - 1, total + n) }
+}
+
+main() { sum(100000, 0) }

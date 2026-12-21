@@ -1,0 +1,11 @@
+// A fictional ticket counter. All prices are in whole rupees.
+price(count) {
+    let rate = if count >= 10 { 80 } else { 100 }
+    count * rate
+}
+
+main() {
+    let adults = 7
+    let students = 5
+    (adults + students) |> price
+}

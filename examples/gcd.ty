@@ -1,0 +1,10 @@
+// Euclid's algorithm on positive integers.
+gcd(a, b) {
+    if b == 0 {
+        a
+    } else {
+        gcd(b, a % b)
+    }
+}
+
+main() { gcd(252, 105) }
