@@ -1,0 +1,6 @@
+// The last expression in each block is its result.
+factorial(n) {
+    if n <= 1 { 1 } else { n * factorial(n - 1) }
+}
+
+main() { 5 |> factorial }
