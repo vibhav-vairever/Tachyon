@@ -1,0 +1,27 @@
+name: Apple Silicon
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify host and run compiler tests
+        run: |
+          test "$(uname -m)" = arm64
+          python3 -c 'import platform, sys; print(sys.version); assert platform.machine() == "arm64"'
+          python3 -m unittest discover -v
+      - name: Run both signed ARM64 binaries
+        run: |
+          for mode in dev production; do
+            python3 -m tachyon examples/factorial.ty --"$mode" -o factorial --stats
+            /usr/bin/codesign --verify --strict factorial
+            test "$(./factorial)" = 120
+            python3 -m tachyon examples/sum.ty --"$mode" -o sum --stats
+            /usr/bin/codesign --verify --strict sum
+            test "$(./sum)" = 5000050000
+          done
